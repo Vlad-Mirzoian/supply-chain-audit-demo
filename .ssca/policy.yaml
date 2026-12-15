@@ -1,32 +1,6 @@
-# Supply-chain policy of acme-orders-api (policy as code, reviewed like code)
+extends: builtin
 reachability: true
-thresholds:
-  fail_on_band: critical
-  warn_on_band: high
-  incomplete_analysis: fail
-# private packages that must only come from the internal registry
 internal:
   scopes: ["@acme"]
   names: [acme-billing-core, acme-auth-client]
   registry: https://npm.acme.internal/
-# known-malicious, integrity-failure and exploited-in-runtime are baseline rules
-# of ssca: they always apply and cannot be removed by this file
-rules:
-  - id: critical-reachable-cve
-    when: vuln.severity == 'critical' and vuln.reachable != 'no' and component.scope == 'runtime' and not vuln.suppressed
-    action: fail
-  - id: critical-unreachable-cve
-    when: vuln.severity == 'critical' and vuln.reachable == 'no' and not vuln.suppressed
-    action: warn
-  - id: unsigned-artifact
-    when: finding.rule == 'unsigned-artifact' or finding.rule == 'unexpected-source' or finding.rule == 'provenance-invalid'
-    action: fail
-  - id: dependency-confusion
-    when: signals.dependency_confusion == true
-    action: fail
-  - id: provenance-regression
-    when: signals.provenance_regression == true
-    action: fail
-  - id: unpinned-ci-action
-    when: ci.action_ref_type != 'sha'
-    action: fail
