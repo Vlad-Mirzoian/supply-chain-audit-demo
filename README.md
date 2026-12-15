@@ -58,8 +58,7 @@ in OSV as MAL-2025-6022. The release of `ms` named in s6 is not affected: only
 the lockfile entry of the branch is changed.
 
 The numbers start at s2 because s1 (a release without provenance) was withdrawn
-in December 2026. Its branch is kept with the policy of that time, since the
-stored runs published with ssca 1.2.2 refer to it.
+in December 2026.
 
 The decisions above were obtained with ssca 1.2.2; `extends` needs ssca 1.1.0 or
 newer. The scores of individual components can change over time as advisories
